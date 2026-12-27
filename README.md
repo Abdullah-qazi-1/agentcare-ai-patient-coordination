@@ -10,16 +10,13 @@ The hosted app may take up to a minute to wake up. Use fictional patient details
 
 ## How a rescheduling request works
 
-```mermaid
-flowchart TD
- A[Patient request] --> B[Route to scheduling agent]
- B --> C[Save progress and pause]
- C --> D{Staff decision}
- D -->|Approve| E[Resume and apply change]
- D -->|Decline| F[Keep appointment unchanged]
- E --> G[Record outcome]
- F --> G
-```
+| Step | What happens |
+| --- | --- |
+| **Request** | A patient asks to move an appointment. AgentCare routes the request to the scheduling agent. |
+| **Pause** | The agent proposes a change and saves its progress while staff review it. |
+| **If approved** | The workflow resumes and applies the change. |
+| **If declined** | The original appointment stays in place. |
+| **Record** | Both paths end with a record of the decision. |
 
 The saved workflow can resume after a restart without repeating completed steps. The test suite covers permissions, service logic and both API and web routes.
 
@@ -121,37 +118,15 @@ AgentCare is **one FastAPI application**, not a set of microservices: a server-r
 UI and a JSON API both sit on top of the same service layer, which is the only thing
 that talks to the database and the only thing the LangGraph agents' tools call into.
 
-```mermaid
-graph TD
-    User(("Patient / Staff / Admin<br/>Browser"))
-
-    subgraph App["AgentCare — single FastAPI process"]
-        UI["Server-rendered UI<br/>Jinja2 + app/web/<br/>cookie session + CSRF"]
-        API["JSON API<br/>app/api/<br/>bearer JWT + RBAC"]
-        SVC["Service layer<br/>app/services/<br/>single source of truth"]
-        MW["Cross-cutting middleware<br/>Audit · ClinicalSafety · PII<br/>ToolRetry · TokenBudget · HITL"]
-        Graph["LangGraph pipeline<br/>Coordinator -> Routing -> Appointment<br/>-> Document -> Follow-up -> Confirmation"]
-    end
-
-    DB[("SQL database<br/>SQLite (dev) / PostgreSQL (prod)<br/>+ LangGraph checkpoints")]
-
-    subgraph Ext["External services"]
-        LLM["LLM provider<br/>Groq (OpenAI-compatible API)"]
-        Obs["LangSmith / Logfire<br/>tracing (optional)"]
-    end
-
-    User -->|HTTPS| UI
-    User -->|HTTPS| API
-    UI --> SVC
-    API --> SVC
-    SVC --> Graph
-    MW -. wraps .- Graph
-    Graph <-->|structured output calls| LLM
-    Graph -- tool calls --> SVC
-    SVC --> DB
-    Graph -- checkpoints --> DB
-    Graph -. traces .-> Obs
-```
+| Component | Role and connections |
+| --- | --- |
+| Web interface | Patients, staff and administrators use server-rendered Jinja2 pages in `app/web/`. Cookie sessions and CSRF checks protect form submissions. |
+| JSON API | Clients access `app/api/` using bearer tokens and role-based permissions. |
+| Service layer | Both interfaces call `app/services/`. Agent tools use the same business rules and database operations. |
+| LangGraph | The coordinator routes work through appointment, document, follow-up and confirmation steps. |
+| Middleware | Handles auditing, clinical safety checks, personal data, retries, token budgets and staff approvals. |
+| Storage | SQLite in development and PostgreSQL in production store application data and workflow checkpoints. |
+| External services | Groq supplies structured model responses. LangSmith and Logfire provide optional tracing. |
 
 A full write-up — request-by-request data flow, why there's one service layer behind
 two callers, and the data model — lives in **[`docs/architecture.md`](docs/architecture.md)**.
