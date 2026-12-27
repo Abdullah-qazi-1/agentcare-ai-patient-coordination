@@ -1,13 +1,27 @@
-# AgentCare
+# AgentCare | Patient administration with staff approval
 
-**Agentic AI for patient administration and care coordination — a FastAPI + LangGraph system that turns a free-text patient request into completed, auditable administrative work.**
+AgentCare routes patient requests to six specialized agents. A patient can ask to change an appointment in plain language. Staff review the proposed change before the system acts, and the decision stays on record.
 
-> Submitted as part of an application to **Dafinitiq AI — AI Engineer Associate**.
-> Author: **Abdullah** ([abdullahizaq321@gmail.com](mailto:abdullahizaq321@gmail.com))
-> Live demo: **[gentcare-ai-patient-coordination.onrender.com](https://gentcare-ai-patient-coordination.onrender.com)**
-> (free tier — the first request after a period of inactivity may take ~30-50s to wake up)
+**Python · FastAPI · LangGraph · 298 automated tests**
 
----
+[Open the demo](https://gentcare-ai-patient-coordination.onrender.com/login) · [Local setup](#setup--local) · [Testing](#testing)
+
+The hosted app may take up to a minute to wake up. Use fictional patient details only.
+
+## How a rescheduling request works
+
+```mermaid
+flowchart TD
+ A[Patient request] --> B[Route to scheduling agent]
+ B --> C[Save progress and pause]
+ C --> D{Staff decision}
+ D -->|Approve| E[Resume and apply change]
+ D -->|Decline| F[Keep appointment unchanged]
+ E --> G[Record outcome]
+ F --> G
+```
+
+The saved workflow can resume after a restart without repeating completed steps. The test suite covers permissions, service logic and both API and web routes.
 
 ## Table of contents
 
@@ -151,8 +165,8 @@ if you don't have `uv`). No Node.js — the interface is server-rendered by Fast
 itself.
 
 ```bash
-git clone <this-repo-url>
-cd Dafintiq
+git clone https://github.com/Abdullah-qazi-1/agentcare-ai-patient-coordination.git
+cd agentcare-ai-patient-coordination
 uv sync
 ```
 
