@@ -3,7 +3,8 @@
 AgentCare routes patient requests to six specialized agents. A patient can ask to change an appointment in plain language. Staff review the proposed change before the system acts, and the decision stays on record.
 
 **Python · FastAPI · LangGraph · 298 automated tests**
-[Local setup](#setup--local) · [Testing](#testing)
+
+[Watch video walkthrough (52 sec)](https://drive.google.com/file/d/1LkAwLvk5h72r-1uE6hNrwLHmdJ8nACqj/view) · [Local setup](#setup--local) · [Testing](#testing)
 
 The hosted demo has been retired. Run AgentCare locally using the setup instructions and synthetic demo data.
 
