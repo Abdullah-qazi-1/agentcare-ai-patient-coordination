@@ -7,6 +7,20 @@ AgentCare routes patient requests to six specialized agents. A patient can ask t
 
 The hosted demo has been retired. Run AgentCare locally using the setup instructions and synthetic demo data.
 
+## Application screenshots
+
+Captured from the running FastAPI app using an isolated SQLite database, fictional seeded patients and staff, and no external LLM calls. These show the current interface, not measured agent performance.
+
+| Patient sign-in | Patient request dashboard |
+| --- | --- |
+| ![AgentCare sign-in](docs/screenshots/01-sign-in.png) | ![Patient care request dashboard](docs/screenshots/02-patient-dashboard.png) |
+| **Doctor finder and booking** | **Patient document vault** |
+| ![Doctor finder](docs/screenshots/03-doctor-finder.png) | ![Document vault](docs/screenshots/04-patient-documents.png) |
+| **Staff directory management** | **Workflow dashboard (before any requests)** |
+| ![Staff directory](docs/screenshots/05-staff-directory.png) | ![Staff workflow dashboard](docs/screenshots/06-staff-workflows.png) |
+
+[Browse full-resolution screenshots](docs/screenshots/)
+
 ## How a rescheduling request works
 
 | Step | What happens |
@@ -249,10 +263,7 @@ Demo logins (seeded, password `AgentCare!2026` for all):
 
 The JSON API is also browsable at **http://localhost:8000/docs** (Swagger).
 
-> **Screenshots:** the interface was rebuilt as a server-rendered dark-theme UI after
-> the project's original screenshots were taken — run the app locally to see the
-> current UI. (A fresh set of screenshots is a planned follow-up — see
-> [Future improvements](#future-improvements).)
+> **Screenshots:** See the [current application screenshots](#application-screenshots), captured using synthetic demo data.
 
 ---
 
@@ -308,7 +319,7 @@ all exercised without needing a live LLM key.
 
 ## Future improvements
 
-- **Fresh screenshots / a short demo video** of the current server-rendered UI.
+- **A short demo video** of the current server-rendered UI.
 - **Postgres in production** — the `DATABASE_URL` swap is already supported; a real deployment just needs the connection string.
 - **Refresh tokens** — sessions currently expire outright at `JWT_EXPIRE_MINUTES`; a refresh-token flow would avoid re-login on long staff shifts.
 - **Rate limiting beyond login** — only the login endpoint is currently rate-limited; the same protection could extend to document upload and request submission.
