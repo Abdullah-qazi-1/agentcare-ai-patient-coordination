@@ -3,10 +3,9 @@
 AgentCare routes patient requests to six specialized agents. A patient can ask to change an appointment in plain language. Staff review the proposed change before the system acts, and the decision stays on record.
 
 **Python · FastAPI · LangGraph · 298 automated tests**
+[Local setup](#setup--local) · [Testing](#testing)
 
-[Open the demo](https://gentcare-ai-patient-coordination.onrender.com/login) · [Local setup](#setup--local) · [Testing](#testing)
-
-The hosted app may take up to a minute to wake up. Use fictional patient details only.
+The hosted demo has been retired. Run AgentCare locally using the setup instructions and synthetic demo data.
 
 ## How a rescheduling request works
 
